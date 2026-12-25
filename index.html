@@ -1,201 +1,179 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synergy ZK – Automatyzacja Produkcji</title>
-	<link rel="icon" type="image/png" href="favicon.png">
-  <meta name="description" content="Synergy ZK – automatyzacja produkcji, PLC, robotyka, linie zrobotyzowane." />
-
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg-main: #0f172a;
-      --bg-dark: #020617;
-      --accent: #0ea5e9;
-      --accent-soft: #38bdf8;
-      --text-main: #e5e7eb;
-      --text-muted: #9ca3af;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-main);
-      background-image:
-        radial-gradient(circle at 20% 10%, rgba(14,165,233,0.18), transparent 40%),
-        radial-gradient(circle at 80% 30%, rgba(56,189,248,0.12), transparent 45%),
-        linear-gradient(180deg, #020617 0%, var(--bg-main) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'%3E%3Cpath d='M0 60 H120'/%3E%3Cpath d='M60 0 V120'/%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-      background-size: auto, auto, auto, 120px 120px;
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    header {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 20px;
-      background:
-        radial-gradient(circle at 30% 20%, rgba(14,165,233,0.35), transparent 45%),
-        radial-gradient(circle at 70% 60%, rgba(56,189,248,0.25), transparent 50%),
-        linear-gradient(135deg, rgba(2,6,23,0.95), rgba(15,23,42,0.95)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='rgba(56,189,248,0.25)' stroke-width='1'%3E%3Cpath d='M0 40 H200'/%3E%3Cpath d='M0 100 H200'/%3E%3Cpath d='M0 160 H200'/%3E%3Cpath d='M40 0 V200'/%3E%3Cpath d='M100 0 V200'/%3E%3Cpath d='M160 0 V200'/%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-      background-size: auto, auto, auto, 200px 200px;
-    }
-
-    header h1 {
-      font-size: 3rem;
-      margin: 0;
-      letter-spacing: 1px;
-    }
-
-    header p {
-      margin-top: 16px;
-      font-size: 1.2rem;
-      color: var(--text-muted);
-    }
-
-    section {
-      max-width: 1100px;
-      margin: auto;
-      padding: 80px 20px;
-    }
-
-    h2 {
-      font-size: 2rem;
-      margin-bottom: 20px;
-      color: var(--accent-soft);
-    }
-
-    .about {
-      max-width: 800px;
-    }
-
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-      margin-top: 40px;
-    }
-
-    .card {
-      background: linear-gradient(180deg, #020617, #020617dd);
-      border: 1px solid rgba(56,189,248,0.15);
-      border-radius: 16px;
-      padding: 28px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent, rgba(56,189,248,0.15), transparent);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    }
-
-    .card:hover::before {
-      opacity: 1;
-    }
-
-    .card h3 {
-      margin-top: 0;
-      margin-bottom: 10px;
-      color: var(--accent);
-      font-size: 1.1rem;
-    }
-
-    footer {
-      background: #020617;
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
-
-    a {
-      color: var(--accent-soft);
-      text-decoration: none;
-    }
-
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 2.2rem;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synergy ZK – automatyzacja produkcji</title>
+<meta name="claude:search" content="Strona firmowa Synergy ZK, firmy inżynierskiej automatyzującej produkcję. Podczas przewijania scena 3D w jasnych pastelach pokazuje powstawanie maszyny: potrzeba, koncepcja, projekt, dokumentacja, elementy, montaż, uruchomienie. Dalej zakres usług i kontakt. Company website, landing page, scrollytelling.">
+<meta name="description" content="Synergy ZK z Suwałk projektuje, programuje i wdraża automatyzację produkcji: od sterowania PLC po kompletne linie zrobotyzowane.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.synergyzk.pl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Synergy ZK – automatyzacja produkcji">
+<meta property="og:description" content="Od potrzeby klienta do uruchomienia maszyny na hali. Projektujemy, programujemy, wdrażamy.">
+<meta property="og:url" content="https://www.synergyzk.pl/">
+<meta property="og:image" content="https://www.synergyzk.pl/img/og.jpg">
+<link rel="preload" href="fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className = 'js'</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Synergy ZK","url":"https://www.synergyzk.pl/","email":"kontakt@synergyzk.pl","telephone":"+48511561260","address":{"@type":"PostalAddress","addressLocality":"Suwałki","addressCountry":"PL"},"description":"Automatyzacja procesów przemysłowych: sterowanie PLC, robotyka, budowa maszyn."}</script>
 </head>
 <body>
-
-<header>
-  <div>
-    <img src="logo_1200.png" alt="Synergy ZK logo" style="max-width:320px;width:100%;margin-bottom:30px;" />
-    <h1>Automatyzacja produkcji. Mniej ludzi. Więcej efektu.</h1>
-    <p>Projektujemy • Programujemy • Wdrażamy</p>
-  </div>
+<a class="skip" href="#uslugi">Pomiń animację procesu</a>
+<header id="gora">
+  <a class="logo" href="#start"><img src="img/logo.svg" alt="Synergy ZK" width="985" height="242"></a>
+  <nav aria-label="Główna">
+    <a href="#potrzeba">Jak pracujemy</a>
+    <a href="#uslugi">Zakres usług</a>
+    <a href="#skala">Skala projektów</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="tel" href="tel:+48511561260">+48 511 561 260</a>
 </header>
 
-<section>
-  <div class="about">
-    <h2>O firmie</h2>
-    <p>
-      Synergy ZK to firma inżynierska zajmująca się automatyzacją procesów przemysłowych –
-      od prostych układów sterowania PLC po kompletne linie zrobotyzowane.
-      Projektujemy rozwiązania dopasowane do potrzeb naszych klientów.
-    </p>
+<main>
+<section class="proces" id="proces" aria-label="Proces powstawania maszyny">
+  <div class="scena">
+    <canvas id="scena3d" aria-hidden="true"></canvas>
+    <div id="arkusz" aria-hidden="true">
+      <img src="img/widok-gora.webp" alt=""><img src="img/widok-bok.webp" alt="">
+      <dl>
+        <div><dt>Nazwa</dt><dd>Stanowisko paletyzacji</dd></div>
+        <div><dt>Rysunek</dt><dd>Widok ogólny</dd></div>
+        <div><dt>Podziałka</dt><dd>1 : 50</dd></div>
+        <div><dt>Wymiary</dt><dd>mm</dd></div>
+        <div class="firma"><dt>Firma</dt><dd>Synergy ZK</dd></div>
+      </dl>
+    </div>
+    <div id="etykiety" aria-hidden="true"></div>
+
+    <article id="start" class="start">
+      <img class="still" src="img/etap-0.webp" alt="Zrobotyzowane stanowisko paletyzacji pracujące na hali">
+      <div class="tekst">
+        <h1>Automatyzujemy produkcję od&nbsp;pomysłu do&nbsp;uruchomienia</h1>
+        <p>Projektujemy, programujemy i&nbsp;wdrażamy: od prostych układów sterowania PLC po kompletne linie zrobotyzowane.</p>
+        <p class="akcje"><a class="btn" href="#kontakt">Opowiedz o&nbsp;swojej produkcji</a><a class="link" href="#potrzeba">Zobacz, jak powstaje maszyna</a></p>
+      </div>
+    </article>
+    <article id="potrzeba">
+      <img class="still" src="img/etap-1.webp" alt="Pracownicy ręcznie przenoszą i układają kartony" loading="lazy">
+      <div class="tekst">
+        <p class="nr">Etap 1 z 7</p><h2>Potrzeba klienta</h2>
+        <p>Oglądamy stanowisko na Twojej hali, mierzymy czasy i&nbsp;rozmawiamy z&nbsp;ludźmi, którzy przy nim pracują. Ustalamy, co hamuje produkcję i&nbsp;co maszyna ma zmienić.</p>
+        <p class="efekt"><b>Efekt</b> Spisane wymagania i&nbsp;cel projektu</p>
+      </div>
+    </article>
+    <article id="koncepcja">
+      <img class="still" src="img/etap-2.webp" alt="Ołówkowy szkic stanowiska z robotem" loading="lazy">
+      <div class="tekst">
+        <p class="nr">Etap 2 z 7</p><h2>Koncepcja</h2>
+        <p>Szkicujemy możliwe rozwiązania i&nbsp;porównujemy je pod kątem wydajności, miejsca i&nbsp;kosztu. Wspólnie wybieramy kierunek, zanim zacznie się właściwy projekt.</p>
+        <p class="efekt"><b>Efekt</b> Wybrany wariant i&nbsp;układ stanowiska</p>
+      </div>
+    </article>
+    <article id="projekt">
+      <img class="still" src="img/etap-3.webp" alt="Model 3D stanowiska z zaznaczonym zasięgiem robota" loading="lazy">
+      <div class="tekst">
+        <p class="nr">Etap 3 z 7</p><h2>Projekt</h2>
+        <p>Budujemy model 3D całego urządzenia. Sprawdzamy zasięg robota, kolizje i&nbsp;dostęp serwisowy, dobieramy napędy, czujniki i&nbsp;zabezpieczenia.</p>
+        <p class="efekt"><b>Efekt</b> Model 3D do Twojej akceptacji</p>
+      </div>
+    </article>
+    <article id="dokumentacja">
+      <img class="still" src="img/etap-4.webp" alt="Rysunek techniczny stanowiska z wymiarami" loading="lazy">
+      <div class="tekst">
+        <p class="nr">Etap 4 z 7</p><h2>Dokumentacja wykonawcza</h2>
+        <p>Zamieniamy model na rysunki, według których można wykonać każdą część. Powstają też schematy elektryczne i&nbsp;listy materiałów.</p>
+        <p class="efekt"><b>Efekt</b> Komplet rysunków, schematów i&nbsp;list części</p>
+      </div>
+    </article>
+    <article id="elementy">
+      <img class="still" src="img/etap-5.webp" alt="Rozłożone części maszyny i wycinarka laserowa" loading="lazy">
+      <div class="tekst">
+        <p class="nr">Etap 5 z 7</p><h2>Wykonanie elementów</h2>
+        <p>Według rysunków powstają konstrukcje, blachy i&nbsp;części obrabiane. Równolegle kompletujemy napędy, czujniki i&nbsp;aparaturę sterowniczą.</p>
+        <p class="efekt"><b>Efekt</b> Części gotowe do montażu</p>
+      </div>
+    </article>
+    <article id="produkcja">
+      <img class="still" src="img/etap-6.webp" alt="Montaż maszyny i szafy sterowniczej" loading="lazy">
+      <div class="tekst">
+        <p class="nr">Etap 6 z 7</p><h2>Produkcja urządzenia</h2>
+        <p>Składamy mechanikę, okablowujemy szafę sterowniczą, programujemy sterownik i&nbsp;robota. Sprawdzamy działanie, zanim urządzenie pojedzie do Ciebie.</p>
+        <p class="efekt"><b>Efekt</b> Zmontowane i&nbsp;sprawdzone urządzenie</p>
+      </div>
+    </article>
+    <article id="uruchomienie">
+      <img class="still" src="img/etap-7.webp" alt="Gotowe stanowisko pracuje na hali klienta" loading="lazy">
+      <div class="tekst">
+        <p class="nr">Etap 7 z 7</p><h2>Uruchomienie u&nbsp;klienta</h2>
+        <p>Ustawiamy urządzenie na hali, włączamy je w&nbsp;Twoją produkcję i&nbsp;dostrajamy pod rzeczywiste warunki. Szkolimy obsługę i&nbsp;zostajemy do dyspozycji serwisowo.</p>
+        <p class="efekt"><b>Efekt</b> Maszyna pracuje w&nbsp;Twojej produkcji</p>
+      </div>
+    </article>
+
+    <nav class="etapy" aria-label="Etapy procesu">
+      <a href="#potrzeba"><span>Potrzeba</span></a><a href="#koncepcja"><span>Koncepcja</span></a><a href="#projekt"><span>Projekt</span></a><a href="#dokumentacja"><span>Dokumentacja</span></a><a href="#elementy"><span>Elementy</span></a><a href="#produkcja"><span>Produkcja</span></a><a href="#uruchomienie"><span>Uruchomienie</span></a>
+    </nav>
   </div>
 </section>
 
-<section>
-  <h2>Zakres usług</h2>
-  <div class="services">
-    <div class="card"><h3>AUTOMATYKA</h3>Programowanie i uruchamianie sterowników przemysłowych</div>
-    <div class="card"><h3>ROBOTYKA</h3>Integracja i programowanie robotów przemysłowych</div>
-    <div class="card"><h3>MECHANIKA</h3>Projektowanie maszyn i urządzeń</div>
-    <div class="card"><h3>INTEGRACJA</h3>Łączenie systemów, czujników i napędów</div>
-    <div class="card"><h3>MODERNIZACJE</h3>Unowocześnianie istniejących maszyn i linii</div>
-	<div class="card"><h3>SERVIS</h3>Diagnostyka, uruchomienia, wsparcie techniczne</div>
-  </div>
+<section class="uslugi" id="uslugi">
+  <h2>Mechanika, sterowanie i&nbsp;program od&nbsp;jednego wykonawcy</h2>
+  <ul>
+    <li><img src="img/automatyka.webp" alt="Szafa sterownicza z panelem operatora" width="720" height="520" loading="lazy"><h3>Automatyka</h3><p>Programowanie i&nbsp;uruchamianie sterowników przemysłowych.</p></li>
+    <li><img src="img/robotyka.webp" alt="Robot przemysłowy przenoszący karton" width="720" height="520" loading="lazy"><h3>Robotyka</h3><p>Integracja i&nbsp;programowanie robotów przemysłowych.</p></li>
+    <li><img src="img/mechanika.webp" alt="Model przenośnika rolkowego rozłożony na części" width="720" height="520" loading="lazy"><h3>Mechanika</h3><p>Projektowanie maszyn i&nbsp;urządzeń.</p></li>
+    <li><img src="img/integracja.webp" alt="Przenośnik, robot i stanowisko palety połączone w jeden układ" width="720" height="520" loading="lazy"><h3>Integracja</h3><p>Łączenie systemów, czujników i&nbsp;napędów w&nbsp;jeden układ.</p></li>
+    <li><img src="img/modernizacje.webp" alt="Pracownik przy przenośniku w trakcie przebudowy" width="720" height="520" loading="lazy"><h3>Modernizacje</h3><p>Unowocześnianie istniejących maszyn i&nbsp;linii.</p></li>
+    <li><img src="img/serwis.webp" alt="Inżynier z tabletem przy szafie sterowniczej" width="720" height="520" loading="lazy"><h3>Serwis</h3><p>Diagnostyka, uruchomienia i&nbsp;wsparcie techniczne.</p></li>
+  </ul>
 </section>
 
-<section>
-  <h2>Kontakt</h2>
-  <p>
-    📧 <a href="mailto:kontakt@synergyzk.pl">kontakt@synergyzk.pl</a><br>
-    📞 +48 511 561 260<br>
-    📍 Suwałki, Polska
-  </p>
+<section class="skala" id="skala">
+  <h2>Zakres dopasowany do&nbsp;zadania</h2>
+  <ol>
+    <li><img src="img/skala-1.webp" alt="Panel operatora na drzwiach szafy sterowniczej" width="600" height="420" loading="lazy"><h3>Układ sterowania</h3><p>Sterownik PLC, czujniki i&nbsp;panel operatora. Nowy układ albo wymiana starego w&nbsp;maszynie, która mechanicznie jest jeszcze sprawna.</p></li>
+    <li><img src="img/skala-2.webp" alt="Robot odkładający kartony na paletę" width="800" height="480" loading="lazy"><h3>Stanowisko</h3><p>Urządzenie zaprojektowane do jednej operacji, z&nbsp;własną mechaniką, zabezpieczeniami i&nbsp;programem, wpięte w&nbsp;istniejący proces.</p></li>
+    <li><img src="img/skala-3.webp" alt="Dwa zrobotyzowane stanowiska pracujące w jednym ciągu" width="1000" height="520" loading="lazy"><h3>Linia zrobotyzowana</h3><p>Kilka stanowisk, roboty i&nbsp;transport między nimi pracujące jako całość, ze wspólnym sterowaniem i&nbsp;nadzorem nad przebiegiem produkcji.</p></li>
+  </ol>
 </section>
+
+<section class="kontakt" id="kontakt">
+  <div>
+    <h2>Opowiedz, co chcesz zautomatyzować</h2>
+    <p>Wystarczy krótki opis. Jeśli masz te informacje pod ręką, szybciej przejdziemy do konkretów:</p>
+    <ul>
+      <li>co produkujesz i&nbsp;która operacja sprawia kłopot,</li>
+      <li>ile sztuk na godzinę lub zmianę jest potrzebne,</li>
+      <li>ile miejsca jest na hali,</li>
+      <li>zdjęcie lub krótki film obecnego stanowiska.</li>
+    </ul>
+    <address>
+      <a href="tel:+48511561260">+48 511 561 260</a>
+      <a href="mailto:kontakt@synergyzk.pl">kontakt@synergyzk.pl</a>
+      <span>Suwałki, Polska</span>
+    </address>
+  </div>
+  <form id="formularz">
+    <label for="f-imie">Imię i&nbsp;nazwisko</label><input id="f-imie" name="imie" autocomplete="name" required>
+    <label for="f-firma">Firma</label><input id="f-firma" name="firma" autocomplete="organization">
+    <label for="f-kontakt">Telefon lub e-mail</label><input id="f-kontakt" name="kontakt" required>
+    <label for="f-opis">Co chcesz zautomatyzować?</label><textarea id="f-opis" name="opis" rows="5" required></textarea>
+    <div class="akcje"><button class="btn" type="submit">Przygotuj e-mail</button><button class="link" type="button" id="kopiuj">Skopiuj treść</button></div>
+    <p id="f-info" role="status">Otworzy się Twój program pocztowy z&nbsp;gotową wiadomością do kontakt@synergyzk.pl. Strona nie zapisuje tych danych.</p>
+  </form>
+</section>
+</main>
 
 <footer>
-  © 2026 Synergy ZK · Automatyzacja Produkcji
+  <img src="img/logo.svg" alt="Synergy ZK" width="985" height="242" loading="lazy">
+  <p>© 2026 Synergy ZK. Automatyzacja produkcji.</p>
+  <a href="#start">Wróć na początek</a>
 </footer>
-
+<script src="js/three.min.js" defer></script>
+<script src="js/scena.js" defer></script>
+<script src="js/strona.js" defer></script>
 </body>
 </html>
-
-
-
